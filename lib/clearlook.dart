@@ -13,7 +13,6 @@
 library clearlook;
 
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -23,7 +22,7 @@ import 'src/stack.dart';
 
 export 'src/stack.dart' show parseStack;
 
-const String clearlookFlutterVersion = '0.0.1';
+const String clearlookFlutterVersion = '0.0.2';
 
 class ClearlookOptions {
   const ClearlookOptions({

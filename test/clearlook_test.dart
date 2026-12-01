@@ -73,4 +73,21 @@ void main() {
     await Clearlook.contactTapped('https://wa.me/2348012345678');
     expect(calls.last.method, 'contact');
   });
+
+  test('offset stacks from --split-debug-info builds keep the build ID and offsets', () {
+    const t = '''*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+pid: 1234, tid: 5678, name 1.ui
+os: android arch: arm64 comp: yes sim: no
+build_id: '6a82acfb4d4b4b6c6fc1a4d9a3ac1d7e'
+isolate_dso_base: 7b2b3d5000, vm_dso_base: 7b2b3d5000
+isolate_instructions: 7b2b3dd000, vm_instructions: 7b2b3d8000
+    #00 abs 0000007b2b6c8e9b virt 00000000002f3e9b _kDartIsolateSnapshotInstructions+0x2a0e9b
+    #01 abs 0000007b2b5c1f47 _kDartIsolateSnapshotInstructions+0x199f47''';
+    final f = parseStack(StackTrace.fromString(t));
+    expect(f.length, 2);
+    expect(f[0]['address'], '0x2f3e9b');
+    expect(f[0]['image_uuid'], '6a82acfb-4d4b-4b6c-6fc1-a4d9a3ac1d7e');
+    expect(f[0]['image_addr'], '0x0');
+    expect(f[1]['address'], '0x1ecf47'); // from abs minus the base when virt is missing
+  });
 }
